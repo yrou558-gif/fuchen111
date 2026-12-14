@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>府城手札 山海交會</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<svg width="0" height="0"><filter id="rough"><feTurbulence baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<canvas id="c"></canvas><div id="fx"></div>
+<header id="top">
+  <b class="logo">府城手札 山海交會</b>
+  <span>第 <b id="round">1</b> 圈</span><span>主牌堆 <b id="deck">48</b></span><span>事件牌 <b id="evdeck">21</b></span>
+  <span class="sp"></span>
+  <button id="bGuide">📖 圖鑑與規則</button><button id="bMenu" class="act">🏠 主選單</button>
+</header>
+<div id="toast"></div>
+<aside id="left" class="col"></aside><aside id="right" class="col"></aside>
+<div id="evcard"><div class="in"><div class="face front"><h3 id="evn"></h3><p id="evd"></p></div><div class="face back">事件</div></div></div>
+<footer id="dock">
+  <div id="turnlab"></div><div id="targets"></div><div id="hand"></div>
+  <div id="btns"><button id="bPlay" class="act">✅ 確認出牌</button><button id="bDraw" class="act">🃏 抽牌（補手牌）</button><button id="bEnd" class="act">⏭ 結束回合（翻事件）</button></div>
+</footer>
+
+<div id="menu" class="modal show"><div class="box">
+  <h1>府城手札・山海交會</h1><p>你是台南的地方發展規劃師：衝高文化，也要守住生態 5 分生死線。</p>
+  <label>玩家人數 <select id="selN"><option>2</option><option>3</option><option>4</option></select></label>
+  <label><input type="checkbox" id="chkAI" checked> 其餘玩家由電腦操作（取消＝朋友輪流同機遊玩）</label>
+  <button id="bStart">開始遊戲</button><button id="bGuide2">圖鑑與規則</button>
+</div></div>
+<div id="guide" class="modal"><div class="box wide">
+  <div class="tabs"><button data-t="rules">規則</button><button data-t="eco">生態卡</button><button data-t="cul">文化卡</button><button data-t="skill">技能卡</button><button data-t="event">事件卡</button><button data-t="logs">紀錄</button><button id="bGClose">✖ 關閉</button></div>
+  <div id="gbody"></div>
+</div></div>
+<div id="result" class="modal"><div class="box"><h2>最終結算</h2><p id="rwin"></p><div id="rrank"></div>
+  <button id="bAgain">再玩一局</button><button id="bBack">返回主選單</button></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="/static/js/scene.js"></script>
+<script src="/static/js/main.js"></script>
+</body>
+</html>
